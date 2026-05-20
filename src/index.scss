@@ -1,0 +1,268 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+}
+
+body {
+  background: #1A1A1A;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar {
+  background: #0D0D0D;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 36px 24px 40px;
+  gap: 28px;
+  border-bottom: 1px solid #222;
+}
+
+.rockets {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rocket-icon {
+  font-size: 36px;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.todo__title {
+  font-weight: 800;
+  font-size: 36px;
+  color: #4EA8DE;
+  text-shadow: 0 0 24px rgba(78, 168, 222, 0.5);
+  animation: slideIn 0.7s ease forwards;
+}
+
+.inputs {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 740px;
+}
+
+.todo__input {
+  flex: 1;
+  height: 54px;
+  border: 1.5px solid #333;
+  border-radius: 8px;
+  padding: 0 16px;
+  background: #262626;
+  color: #E1E1E1;
+  font-size: 14px;
+  outline: none;
+  transition: .3s;
+
+  &::placeholder { color: #555; }
+
+  &:focus {
+    border-color: #4EA8DE;
+    background: #2a2a2a;
+    box-shadow: 0 0 0 3px rgba(78, 168, 222, 0.15);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(78, 168, 222, 0.2);
+  }
+}
+
+.todo__btn {
+  height: 54px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: #1E6F9F;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s;
+  white-space: nowrap;
+
+  &:hover {
+    background: #1a5f8a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(30, 111, 159, 0.4);
+  }
+}
+
+// MAIN WRAPPER
+.main {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+// STATS BAR
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 32px 0 16px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  font-weight: 700;
+  font-size: 14px;
+
+  &.blue   { color: #4EA8DE; }
+  &.purple { color: #8284FA; }
+}
+
+.stat-count {
+  background: #333;
+  color: #d4d4d4;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+  min-width: 24px;
+  text-align: center;
+}
+
+// EMPTY STATE
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  gap: 12px;
+  animation: fadeIn .4s ease;
+
+  .empty-icon { font-size: 52px; opacity: .3; }
+
+  h2 {
+    color: #555;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  p {
+    color: #444;
+    font-size: 13px;
+    text-align: center;
+  }
+}
+
+// TASK LIST
+@keyframes taskIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #262626;
+  border: 1.5px solid #333;
+  border-radius: 8px;
+  padding: 16px;
+  transition: .25s;
+  animation: taskIn .3s ease forwards;
+
+  &:hover {
+    border-color: #444;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  &.done {
+    opacity: .7;
+    border-color: #2a2a2a;
+
+    .task__text {
+      text-decoration: line-through;
+      color: #555;
+    }
+  }
+}
+
+// CHECKBOX
+.task__check {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 50%;
+  border: 2px solid #4EA8DE;
+  background: transparent;
+  cursor: pointer;
+  transition: .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+
+  svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  &.checked {
+    background: #5E60CE;
+    border-color: #5E60CE;
+  }
+
+  &:hover {
+    box-shadow: 0 0 0 3px rgba(78, 168, 222, 0.2);
+  }
+}
+
+.task__text {
+  flex: 1;
+  color: #D4D4D4;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+// DELETE BUTTON
+.task__delete {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #444;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: .2s;
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+
+  &:hover {
+    color: #E25858;
+    background: rgba(226, 88, 88, 0.1);
+  }
+}
